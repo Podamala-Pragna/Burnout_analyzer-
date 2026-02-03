@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assessment Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Your Burnout Result</h2>
+
+    <!-- RESULT SUMMARY -->
+    <div class="result-box">
+        <p>
+            <b>Burnout Level:</b>
+            <span class="{{ level | lower }}">{{ level }}</span>
+        </p>
+
+        <p><b>Burnout Score:</b> {{ burnout_percent }} / 100</p>
+
+        <p>
+            <b>Primary Impact Area:</b>
+            <span class="impact-area">
+                {% if dominant == "Physical Energy" %}
+                    🏃 Physical Energy
+                {% elif dominant == "Mind & Focus" %}
+                    🧠 Mind & Focus
+                {% else %}
+                    🔄 Daily Habits
+                {% endif %}
+            </span>
+        </p>
+    </div>
+
+    <!-- BODY EFFECT -->
+    <h3>What’s happening in your body</h3>
+    <p>{{ body_effect }}</p>
+
+    <!-- GENDER INSIGHT (ONLY IF FEMALE) -->
+    {% if gender_note %}
+        <h3>Gender-aware insight</h3>
+        <p>{{ gender_note }}</p>
+    {% endif %}
+
+    <!-- SUGGESTIONS -->
+    <h3>What can help right now</h3>
+    <ul class="suggestions">
+        {% for tip in suggestions %}
+            <li>{{ tip }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- DISCLAIMER -->
+    <p class="footer-note">
+        ⚠️ This assessment does not provide a medical diagnosis.
+        Please consult a healthcare professional if symptoms persist.
+    </p>
+
+    <!-- NAVIGATION -->
+    <a href="/">
+        <button class="home-btn">Go to Home</button>
+    </a>
+</div>
+
+</body>
+</html>

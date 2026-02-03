@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Start Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Start Burnout Assessment</h2>
+
+    <p>Please select your gender to begin.</p>
+
+    <form method="POST">
+        <div class="option-box">
+            <input type="radio" name="gender" value="female" required>
+            <span>Female</span>
+        </div>
+        <div class="option-box">
+            <input type="radio" name="gender" value="male">
+            <span>Male</span>
+        </div>
+        <div class="option-box">
+            <input type="radio" name="gender" value="unspecified">
+            <span>Prefer not to say</span>
+        </div>
+
+        <br>
+        <button type="submit">Start Assessment</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Burnout Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="progress">
+        Question {{ qno }} of {{ total }}
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (qno / total) * 100 }}%;"></div>
+    </div>
+
+    <h3>{{ question }}</h3>
+
+    <form method="POST">
+
+        <label class="option-box">
+            <input type="radio" name="answer" value="0"
+                {% if answers.get(qno|string) == 0 %}checked{% endif %} required>
+            <span>Never</span>
+        </label>
+
+        <label class="option-box">
+            <input type="radio" name="answer" value="1"
+                {% if answers.get(qno|string) == 1 %}checked{% endif %}>
+            <span>Sometimes</span>
+        </label>
+
+        <label class="option-box">
+            <input type="radio" name="answer" value="2"
+                {% if answers.get(qno|string) == 2 %}checked{% endif %}>
+            <span>Often</span>
+        </label>
+
+        <label class="option-box">
+            <input type="radio" name="answer" value="3"
+                {% if answers.get(qno|string) == 3 %}checked{% endif %}>
+            <span>Almost Always</span>
+        </label>
+
+        <br>
+
+        <div style="display: flex; gap: 10px;">
+            {% if qno > 1 %}
+                <a href="{{ url_for('quiz', qno=qno-1) }}" style="flex: 1;">
+                    <button type="button">Previous</button>
+                </a>
+            {% endif %}
+            <button type="submit" style="flex: 1;">Next</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const boxes = document.querySelectorAll(".option-box");
+    boxes.forEach(box => {
+        box.addEventListener("click", () => {
+            boxes.forEach(b => b.classList.remove("selected"));
+            box.classList.add("selected");
+        });
+    });
+</script>
+
+</body>
+</html>
